@@ -1,7 +1,5 @@
 package com.example.mydatasiswaa.repositori
 
-import JaringanRepositoryDataSiswa
-import RepositoryDataSiswa
 import android.app.Application
 import com.example.mydatasiswaa.apiservice.ServiceApiSiswa
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
@@ -38,10 +36,3 @@ class DefaultContainerApp : ContainerApp {
     }
 }
 
-class AplikasiDataSiswa : Application() {
-    lateinit var container: ContainerApp
-    override fun onCreate() {
-        super.onCreate()
-        this.container = DefaultContainerApp()
-    }
-}
