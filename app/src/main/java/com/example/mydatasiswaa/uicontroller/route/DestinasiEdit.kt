@@ -1,4 +1,11 @@
 package com.example.mydatasiswaa.uicontroller.route
 
-object DestinasiEdit {
+import com.example.mydatasiswaa.uicontroller.route.DestinasiNavigasi
+import com.example.praktikum9.R
+
+object DestinasiEdit: DestinasiNavigasi {
+    override val route = "item_edit"
+    override val titleRes = R.string.edit_siswa
+    const val itemIdArg = "idSiswa"
+    val routeWithArgs = "$route/{$itemIdArg}"
 }
