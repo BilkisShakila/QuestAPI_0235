@@ -8,9 +8,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.DividerDefaults
+import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -24,11 +23,12 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.mydatasiswaa.modeldata.DetailSiswa
+import com.example.mydatasiswaa.modeldata.UIStateSiswa
 import com.example.mydatasiswaa.uicontroller.route.DestinasiEntry
-import com.example.mydatasiswaa.viewmodel.DetailSiswa
+import com.example.mydatasiswaa.view.SiswaTopAppBar
 import com.example.mydatasiswaa.viewmodel.EntryViewModel
-import com.example.mydatasiswaa.viewmodel.PenyediaViewModel
-import com.example.mydatasiswaa.viewmodel.UIStateSiswa
+import com.example.mydatasiswaa.viewmodel.provider.PenyediaViewModel
 import com.example.praktikum9.R
 import kotlinx.coroutines.launch
 
@@ -132,16 +132,16 @@ fun FormTambahSiswa(
             enabled = enabled,
             singleLine = true
         )
+
         if (enabled) {
             Text(
                 text = stringResource(R.string.required_field),
                 modifier = Modifier.padding(start = dimensionResource(id = R.dimen.padding_medium))
             )
         }
-        HorizontalDivider(
-            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium)),
+        Divider(
             thickness = dimensionResource(R.dimen.padding_small),
-            color = DividerDefaults.color
+            modifier = Modifier.padding(bottom = dimensionResource(id = R.dimen.padding_medium))
         )
     }
 }
