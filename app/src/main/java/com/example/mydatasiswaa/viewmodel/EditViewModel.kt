@@ -1,4 +1,30 @@
 package com.example.mydatasiswaa.viewmodel
 
-class EditViewModel {
-}
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.mydatasiswaa.modeldata.DetailSiswa
+import com.example.mydatasiswaa.modeldata.UIStateSiswa
+import com.example.mydatasiswaa.modeldata.toDataSiswa
+import com.example.mydatasiswaa.modeldata.toUiStateSiswa
+import com.example.mydatasiswaa.repositori.RepositoryDataSiswa
+import com.example.mydatasiswaa.uicontroller.route.DestinasiDetail
+import kotlinx.coroutines.launch
+import retrofit2.Response
+
+class EditViewModel(savedStateHandle: SavedStateHandle,private val repositoryDataSiswa:
+RepositoryDataSiswa
+): ViewModel() {
+    var uiStateSiswa by mutableStateOf(UIStateSiswa())
+        private set
+
+    private val idSiswa: Int = checkNotNull(savedStateHandle[DestinasiDetail.itemIdArg])
+    init {
+        viewModelScope.launch {
+            uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                .toUiStateSiswa(true)
+        }
+    }
