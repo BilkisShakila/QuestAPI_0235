@@ -17,3 +17,11 @@ import com.example.mydatasiswaa.view.EditSiswaScreen
 import com.example.mydatasiswaa.view.EntrySiswaScreen
 import com.example.mydatasiswaa.view.HomeScreen
 
+@Composable
+fun DataSiswaApp(
+    navController: NavHostController = rememberNavController(),
+    modifier: Modifier = Modifier
+) {
+    HostNavigasi(navController = navController)
+}
+
